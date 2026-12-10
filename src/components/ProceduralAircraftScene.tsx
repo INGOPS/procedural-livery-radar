@@ -183,11 +183,18 @@ function CameraRig({
   useFrame((state, delta) => {
     const shake = turbulence ? Math.sin(state.clock.elapsedTime * 34) * 0.03 : 0
 
+    const cam = camera as THREE.PerspectiveCamera
+    const targetFov = viewMode === 'cockpit' ? 72 : 55
+    if (Math.abs(cam.fov - targetFov) > 0.1) {
+      cam.fov = THREE.MathUtils.lerp(cam.fov, targetFov, Math.min(1, delta * 5))
+      cam.updateProjectionMatrix()
+    }
+
     if (viewMode === 'cockpit') {
-      const targetPos = new THREE.Vector3(shake * 0.6, 0.56 + shake, cockpitZ)
+      const targetPos = new THREE.Vector3(shake * 0.6, 0.62 + shake, cockpitZ - 0.6)
       camera.position.lerp(targetPos, Math.min(1, delta * 5))
-      // mirar ~18° hacia abajo para ver pantallas y horizonte a la vez
-      const lookY = 0.56 - 4.5 + Math.tan(THREE.MathUtils.degToRad(pitchDeg)) * 12 + shake * 2
+      // mirar ~12° hacia abajo para ver pantallas y horizonte a la vez
+      const lookY = 0.62 - 3.0 + Math.tan(THREE.MathUtils.degToRad(pitchDeg)) * 12 + shake * 2
       const r = THREE.MathUtils.degToRad(-rollDeg * 0.65)
       camera.up.set(Math.sin(r), Math.cos(r), 0)
       camera.lookAt(0, lookY, cockpitZ + 14)

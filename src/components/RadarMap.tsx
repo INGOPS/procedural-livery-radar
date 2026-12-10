@@ -50,10 +50,9 @@ export default function RadarMap({
   return (
     <MapContainer center={[SCL.lat, SCL.lon]} zoom={8} zoomControl={false} className="h-full w-full" preferCanvas>
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-        subdomains="abcd"
-        maxZoom={19}
+        url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+        attribution="Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"
+        maxZoom={16}
       />
       {[25, 50, 100].map((nm) => (
         <Circle key={nm} center={[SCL.lat, SCL.lon]} radius={nm * 1852} pathOptions={{ color: '#0ea5e9', weight: 1, opacity: 0.25, fill: false, dashArray: '4 6' }} />
