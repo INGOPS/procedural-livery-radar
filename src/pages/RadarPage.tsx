@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import RadarMap from '../components/RadarMap'
-import FlightPanel from '../components/FlightPanel'
+import FlightModal from '../components/FlightModal'
 import { useFlights } from '../lib/flights'
 import { useAirspaceLive } from '../lib/realtime'
 import type { Flight } from '../lib/types'
@@ -30,6 +30,7 @@ export default function RadarPage() {
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const selected: Flight | null = flights.find((f) => f.icao24 === selectedId) ?? null
+  const closeModal = useCallback(() => setSelectedId(null), [])
   const liveUrl = `${window.location.origin}/live`
   const badge = SOURCE_LABEL[source] ?? SOURCE_LABEL.mock
 
@@ -67,11 +68,7 @@ export default function RadarPage() {
         </div>
       )}
 
-      {selected && (
-        <div className="absolute inset-y-0 right-0 z-[1000] flex w-full md:w-auto">
-          <FlightPanel key={selected.icao24} flight={selected} turbulence={turbulence} onClose={() => setSelectedId(null)} />
-        </div>
-      )}
+      {selected && <FlightModal key={selected.icao24} flight={selected} turbulence={turbulence} onClose={closeModal} />}
     </div>
   )
 }
