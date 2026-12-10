@@ -1,0 +1,5 @@
+project_id = "procedural-livery-radar"
+
+[functions.flights-and-livery]
+enabled = true
+verify_jwt = false
