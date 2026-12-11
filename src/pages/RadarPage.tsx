@@ -29,6 +29,15 @@ export default function RadarPage() {
   const { status } = useAirspaceLive(onTurbulence)
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
+  // precarga en segundo plano del visor 3D y los modelos, para que el primer clic sea inmediato
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      import('../components/three/AircraftViewer').catch(() => {})
+      for (const m of ['A320', 'B737', 'B787', 'A350', 'A380']) fetch(`/models/amvlab/${m}.glb`).catch(() => {})
+    }, 1500)
+    return () => window.clearTimeout(id)
+  }, [])
+
   const selected: Flight | null = flights.find((f) => f.icao24 === selectedId) ?? null
   const closeModal = useCallback(() => setSelectedId(null), [])
   const liveUrl = `${window.location.origin}/live`
