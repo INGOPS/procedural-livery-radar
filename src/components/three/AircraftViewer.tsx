@@ -1,8 +1,20 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 import Aircraft3D from './Aircraft3D'
+import RealAircraft from './RealAircraft'
+
+/** Si el modelo real no carga, se muestra el avión procedural. */
+class ModelBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
+}
 import Cockpit3D, { CAPTAIN_EYE } from './Cockpit3D'
 import World3D from './World3D'
 import { specFor } from '../../three/specs'
@@ -112,6 +124,7 @@ export default function AircraftViewer({ flight, viewMode, timeMode, turbulence 
     family: spec.family,
   }
 
+  const procedural = <Aircraft3D spec={spec} livery={livery} callsign={flight.callsign} night={night} />
   const relAz = sun.az - flight.headingDeg
   const pitchRad = THREE.MathUtils.degToRad(pitchDeg)
 
@@ -126,7 +139,11 @@ export default function AircraftViewer({ flight, viewMode, timeMode, turbulence 
           <>
             <World3D phase={sun.phase} sunElev={sun.elev} sunRelAz={relAz} altitudeM={altitudeM} cityOffset={geo.city} andes={geo.andes} />
             <group rotation={[pitchRad, 0, 0]}>
-              <Aircraft3D spec={spec} livery={livery} callsign={flight.callsign} night={night} />
+              <ModelBoundary fallback={procedural}>
+                <Suspense fallback={procedural}>
+                  <RealAircraft type={flight.aircraftType} spec={spec} livery={livery} callsign={flight.callsign} night={night} />
+                </Suspense>
+              </ModelBoundary>
             </group>
           </>
         ) : (

@@ -15,6 +15,8 @@ export interface Cheatline {
 
 export interface LiverySpec {
   base: string
+  /** color del techo del fuselaje en modelos reales (por defecto = base) */
+  crown?: string
   belly?: { color: string; from: number }
   cheatlines?: Cheatline[]
   title?: { text: string; color: string; accent?: string; font?: string; sizeM: number; atFrac: number; y: number; italic?: boolean }

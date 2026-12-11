@@ -72,6 +72,17 @@ export default function FlightModal({ flight, turbulence, onClose }: { flight: F
           <div className="pointer-events-none absolute left-3 top-3 rounded bg-slate-950/60 px-2 py-1 text-[11px] text-slate-300">
             {viewMode === 'exterior' ? 'Arrastra para girar · rueda para acercar' : 'Arrastra para mirar alrededor'} · {PHASE_LABEL[sun.phase]} (sol {Math.round(sun.elev)}°)
           </div>
+          <div className="absolute bottom-1 right-2 text-[10px] text-slate-300/80">
+            Modelos 3D:{' '}
+            <a className="underline" href="https://github.com/amvlab/aircraft-models" target="_blank" rel="noreferrer">
+              amvlab
+            </a>{' '}
+            ·{' '}
+            <a className="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+              CC BY 4.0
+            </a>{' '}
+            · recoloreados con libreas aproximadas
+          </div>
           <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1 rounded-full border border-sky-700 bg-slate-950/85 p-1 shadow-xl">
             {(['exterior', 'cockpit'] as const).map((m) => (
               <button
